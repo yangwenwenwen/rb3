@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>调查模板低代码开发平台</title>
+
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"
+      rel="stylesheet"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"PingFang SC","Microsoft YaHei";
+}
+
+body{
+    background:#f5f7fb;
+    height:100vh;
+    overflow:hidden;
+}
+
+.app{
+    display:flex;
+    height:100vh;
+}
+
+/* 左侧 */
+
+.left-panel{
+    width:250px;
+    background:#fff;
+    border-right:1px solid #e5e7eb;
+    padding:18px;
+    overflow:auto;
+}
+
+.panel-title{
+    font-size:18px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.group-title{
+    margin:20px 0 12px;
+    font-size:13px;
+    color:#6b7280;
+}
+
+.component-item{
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    padding:12px;
+    margin-bottom:10px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    transition:.2s;
+}
+
+.component-item:hover{
+    border-color:#2563eb;
+    background:#eff6ff;
+}
+
+.component-item i{
+    color:#2563eb;
+}
+
+/* 中间 */
+
+.center-panel{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.topbar{
+    height:64px;
+    background:#fff;
+    border-bottom:1px solid #e5e7eb;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 24px;
+}
+
+.canvas{
+    flex:1;
+    overflow:auto;
+    padding:24px;
+}
+
+/* 页面画布 */
+
+.drop-area{
+    min-height:700px;
+    background:#fff;
+    border-radius:16px;
+    border:2px dashed #d1d5db;
+    padding:24px;
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    align-content:flex-start;
+}
+
+/* 页面基础组件 */
+
+.base-field{
+
+    width:calc((100% - 40px) / 3);
+
+    min-width:260px;
+
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    background:#fff;
+    padding:16px;
+    position:relative;
+    cursor:move;
+    transition:.2s;
+}
+
+.base-field:hover{
+    border-color:#2563eb;
+}
+
+.base-field.active{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+
+/* 高级组件 */
+
+.container-wrapper{
+    width:100%;
+}
+
+/* 容器 */
+
+.container-card{
+    border:1px solid #dbeafe;
+    border-radius:14px;
+    overflow:hidden;
+    background:#fff;
+    position:relative;
+}
+
+.container-card.active{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+
+.container-header{
+    background:#eff6ff;
+    padding:16px;
+    border-bottom:1px solid #dbeafe;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.container-title{
+    font-size:15px;
+    font-weight:600;
+}
+
+.container-body{
+    padding:18px;
+}
+
+/* =========================
+   表单布局
+========================= */
+
+.sortable-form{
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    align-items:flex-start;
+}
+
+/* 表单字段 */
+
+.sub-field{
+
+    width:calc((100% - 32px) / 3);
+
+    min-width:240px;
+
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    background:#fff;
+    padding:16px;
+    position:relative;
+    cursor:move;
+    transition:.2s;
+}
+
+.sub-field:hover{
+    border-color:#2563eb;
+}
+
+.sub-field.active{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+
+.form-label{
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:12px;
+}
+
+.required{
+    color:red;
+    margin-left:4px;
+}
+
+/* 输入 */
+
+.input,
+.select{
+    width:100%;
+    height:40px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    padding:0 12px;
+}
+
+textarea.input{
+    height:100px;
+    padding-top:10px;
+}
+
+/* 操作按钮 */
+
+.block-tools{
+    position:absolute;
+    top:10px;
+    right:10px;
+    display:flex;
+    gap:6px;
+}
+
+.tool-btn{
+    width:28px;
+    height:28px;
+    border:none;
+    border-radius:8px;
+    background:#f3f4f6;
+    cursor:pointer;
+}
+
+.tool-btn:hover{
+    background:#e5e7eb;
+}
+
+/* 表格 */
+
+.dynamic-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.dynamic-table th,
+.dynamic-table td{
+    border:1px solid #e5e7eb;
+    padding:10px;
+}
+
+/* 右侧 */
+
+.right-panel{
+    width:340px;
+    background:#fff;
+    border-left:1px solid #e5e7eb;
+    padding:18px;
+    overflow:auto;
+}
+
+.property-group{
+    margin-bottom:20px;
+}
+
+.property-label{
+    margin-bottom:8px;
+    font-size:13px;
+    color:#374151;
+}
+
+.property-input{
+    width:100%;
+    height:40px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    padding:0 12px;
+}
+
+.switch-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.option-row{
+    display:flex;
+    gap:8px;
+    margin-bottom:8px;
+}
+
+.empty-tip{
+    text-align:center;
+    color:#9ca3af;
+    width:100%;
+    margin-top:220px;
+}
+
+/* 响应式 */
+
+@media (max-width:1200px){
+
+    .base-field{
+        width:calc((100% - 20px) / 2);
+    }
+
+    .sub-field{
+        width:calc((100% - 16px) / 2);
+    }
+}
+
+@media (max-width:768px){
+
+    .base-field,
+    .sub-field{
+        width:100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- 左侧 -->
+
+    <div class="left-panel">
+
+        <div class="panel-title">
+            组件库
+        </div>
+
+        <div class="group-title">
+            基础组件
+        </div>
+
+        <div class="component-item"
+             onclick="addBasicField('input')">
+
+            <i class="fa-regular fa-pen-to-square"></i>
+            输入框
+
+        </div>
+
+        <div class="component-item"
+             onclick="addBasicField('number')">
+
+            <i class="fa-solid fa-hashtag"></i>
+            数字
+
+        </div>
+
+        <div class="component-item"
+             onclick="addBasicField('textarea')">
+
+            <i class="fa-regular fa-file-lines"></i>
+            多行文本
+
+        </div>
+
+        <div class="component-item"
+             onclick="addBasicField('date')">
+
+            <i class="fa-regular fa-calendar"></i>
+            日期
+
+        </div>
+
+        <div class="component-item"
+             onclick="addBasicField('select')">
+
+            <i class="fa-solid fa-caret-down"></i>
+            下拉框
+
+        </div>
+
+        <div class="component-item"
+             onclick="addBasicField('radio')">
+
+            <i class="fa-regular fa-circle-dot"></i>
+            单选框
+
+        </div>
+
+        <div class="component-item"
+             onclick="addBasicField('checkbox')">
+
+            <i class="fa-regular fa-square-check"></i>
+            多选框
+
+        </div>
+
+        <div class="group-title">
+            高级组件
+        </div>
+
+        <div class="component-item"
+             onclick="addContainer('form')">
+
+            <i class="fa-solid fa-layer-group"></i>
+            动态表单
+
+        </div>
+
+        <div class="component-item"
+             onclick="addContainer('table')">
+
+            <i class="fa-solid fa-table"></i>
+            动态表格
+
+        </div>
+
+    </div>
+
+    <!-- 中间 -->
+
+    <div class="center-panel">
+
+        <div class="topbar">
+
+            <div style="font-size:18px;font-weight:700;">
+                调查模板低代码开发平台
+            </div>
+
+        </div>
+
+        <div class="canvas">
+
+            <div class="drop-area sortable-root"
+                 id="canvas"
+                 onclick="cancelAll(event)">
+
+                <div class="empty-tip"
+                     id="emptyTip">
+
+                    请添加组件
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- 右侧 -->
+
+    <div class="right-panel">
+
+        <div class="panel-title">
+            属性配置
+        </div>
+
+        <div id="propertyPanel">
+
+            请选择组件
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let currentContainer = null;
+let fieldConfigMap = {};
+
+/* 默认配置 */
+
+function createFieldConfig(type){
+
+    return {
+
+        label:getTypeName(type),
+
+        required:false,
+
+        options:[
+            '选项1',
+            '选项2'
+        ]
+    };
+}
+
+/* 创建高级容器 */
+
+function addContainer(type){
+
+    document.getElementById('emptyTip')?.remove();
+
+    const id = 'container_' + Date.now();
+
+    let html = '';
+
+    /* 动态表单 */
+
+    if(type === 'form'){
+
+        html = `
+        <div class="canvas-block container-wrapper"
+             draggable="true"
+             id="${id}_wrapper">
+
+            <div class="container-card"
+                 id="${id}_card"
+                 onclick="activateContainer('${id}',event)">
+
+                <div class="container-header">
+
+                    <div class="container-title"
+                         id="${id}_title">
+
+                        动态表单
+
+                    </div>
+
+                    <div style="display:flex;gap:6px;">
+
+                        <button class="tool-btn">
+                            <i class="fa-solid fa-grip-lines"></i>
+                        </button>
+
+                        <button class="tool-btn"
+                                onclick="removeBlock(event,'${id}_wrapper')">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="container-body">
+
+                    <div class="sortable-form"
+                         id="${id}"
+                         data-type="form">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        `;
+    }
+
+    /* 动态表格 */
+
+    if(type === 'table'){
+
+        html = `
+        <div class="canvas-block container-wrapper"
+             draggable="true"
+             id="${id}_wrapper">
+
+            <div class="container-card"
+                 id="${id}_card"
+                 onclick="activateContainer('${id}',event)">
+
+                <div class="container-header">
+
+                    <div class="container-title"
+                         id="${id}_title">
+
+                        动态表格
+
+                    </div>
+
+                    <div style="display:flex;gap:6px;">
+
+                        <button class="tool-btn">
+                            <i class="fa-solid fa-grip-lines"></i>
+                        </button>
+
+                        <button class="tool-btn"
+                                onclick="removeBlock(event,'${id}_wrapper')">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="container-body"
+                     id="${id}"
+                     data-type="table">
+
+                    <table class="dynamic-table">
+
+                        <thead>
+                            <tr id="${id}_head"></tr>
+                        </thead>
+
+                        <tbody>
+                            <tr id="${id}_row"></tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+        `;
+    }
+
+    document.getElementById('canvas')
+        .insertAdjacentHTML('beforeend',html);
+
+    initRootDrag();
+}
+
+/* 添加基础组件 */
+
+function addBasicField(type){
+
+    document.getElementById('emptyTip')?.remove();
+
+    const id = 'field_' + Date.now();
+
+    fieldConfigMap[id] =
+        createFieldConfig(type);
+
+    /* 页面级 */
+
+    if(!currentContainer){
+
+        const html = `
+        <div class="canvas-block base-field"
+             draggable="true"
+             id="${id}"
+             data-type="${type}"
+             onclick="selectRootField(event,'${id}')">
+
+            <div class="block-tools">
+
+                <button class="tool-btn">
+                    <i class="fa-solid fa-grip-lines"></i>
+                </button>
+
+                <button class="tool-btn"
+                        onclick="removeBlock(event,'${id}')">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                </button>
+
+            </div>
+
+            <div class="form-label">
+
+                <span class="label-text">
+                    ${getTypeName(type)}
+                </span>
+
+            </div>
+
+            <div class="field-render"
+                 id="${id}_render">
+
+                ${renderField(type,id)}
+
+            </div>
+
+        </div>
+        `;
+
+        document.getElementById('canvas')
+            .insertAdjacentHTML('beforeend',html);
+
+        initRootDrag();
+
+        return;
+    }
+
+    addFieldToContainer(type,id);
+}
+
+/* 添加到表单 */
+
+function addFieldToContainer(type,id){
+
+    const container =
+        document.getElementById(currentContainer);
+
+    const html = `
+    <div class="sub-field"
+         draggable="true"
+         id="${id}"
+         data-type="${type}"
+         onclick="selectField(event,'${id}')">
+
+        <div class="block-tools">
+
+            <button class="tool-btn">
+                <i class="fa-solid fa-grip-lines"></i>
+            </button>
+
+            <button class="tool-btn"
+                    onclick="removeBlock(event,'${id}')">
+
+                <i class="fa-solid fa-trash"></i>
+
+            </button>
+
+        </div>
+
+        <div class="form-label">
+
+            <span class="label-text">
+                ${getTypeName(type)}
+            </span>
+
+        </div>
+
+        <div class="field-render"
+             id="${id}_render">
+
+            ${renderField(type,id)}
+
+        </div>
+
+    </div>
+    `;
+
+    container.insertAdjacentHTML(
+        'beforeend',
+        html
+    );
+
+    initFormDrag();
+}
+
+/* 渲染字段 */
+
+function renderField(type,id){
+
+    const config =
+        fieldConfigMap[id];
+
+    const options =
+        config?.options || [];
+
+    switch(type){
+
+        case 'input':
+            return `<input class="input"/>`;
+
+        case 'number':
+            return `<input type="number"
+                           class="input"/>`;
+
+        case 'textarea':
+            return `<textarea class="input"></textarea>`;
+
+        case 'date':
+            return `<input type="date"
+                           class="input"/>`;
+
+        case 'select':
+
+            return `
+            <select class="select">
+
+                ${options.map(item=>`
+                    <option>${item}</option>
+                `).join('')}
+
+            </select>
+            `;
+
+        case 'radio':
+
+            return `
+            <div style="display:flex;gap:16px;flex-wrap:wrap;">
+
+                ${options.map(item=>`
+                    <label>
+                        <input type="radio"/>
+                        ${item}
+                    </label>
+                `).join('')}
+
+            </div>
+            `;
+
+        case 'checkbox':
+
+            return `
+            <div style="display:flex;gap:16px;flex-wrap:wrap;">
+
+                ${options.map(item=>`
+                    <label>
+                        <input type="checkbox"/>
+                        ${item}
+                    </label>
+                `).join('')}
+
+            </div>
+            `;
+    }
+}
+
+/* 类型名称 */
+
+function getTypeName(type){
+
+    return {
+
+        input:'输入框',
+        number:'数字',
+        textarea:'多行文本',
+        date:'日期',
+        select:'下拉框',
+        radio:'单选框',
+        checkbox:'多选框'
+
+    }[type];
+}
+
+/* 删除 */
+
+function removeBlock(event,id){
+
+    event.stopPropagation();
+
+    document.getElementById(id)?.remove();
+}
+
+/* 取消选中 */
+
+function cancelAll(event){
+
+    if(event.target.id !== 'canvas') return;
+
+    currentContainer = null;
+
+    document.querySelectorAll('.container-card')
+        .forEach(el => el.classList.remove('active'));
+
+    document.querySelectorAll('.sub-field,.base-field')
+        .forEach(el => el.classList.remove('active'));
+
+    document.getElementById('propertyPanel')
+        .innerHTML = '请选择组件';
+}
+
+/* 选中容器 */
+
+function activateContainer(id,event){
+
+    event.stopPropagation();
+
+    currentContainer = id;
+
+    document.querySelectorAll('.container-card')
+        .forEach(el => el.classList.remove('active'));
+
+    document.getElementById(id + '_card')
+        .classList.add('active');
+
+    renderContainerProperty(id);
+}
+
+/* 选中页面字段 */
+
+function selectRootField(event,id){
+
+    event.stopPropagation();
+
+    currentContainer = null;
+
+    document.querySelectorAll('.base-field')
+        .forEach(el => el.classList.remove('active'));
+
+    document.getElementById(id)
+        .classList.add('active');
+
+    renderFieldProperty(id);
+}
+
+/* 选中表单字段 */
+
+function selectField(event,id){
+
+    event.stopPropagation();
+
+    document.querySelectorAll('.sub-field')
+        .forEach(el => el.classList.remove('active'));
+
+    document.getElementById(id)
+        .classList.add('active');
+
+    renderFieldProperty(id);
+}
+
+/* 容器属性 */
+
+function renderContainerProperty(id){
+
+    const title =
+        document.getElementById(id + '_title')
+        .innerText;
+
+    document.getElementById('propertyPanel')
+        .innerHTML = `
+        <div class="property-group">
+
+            <div class="property-label">
+                容器名称
+            </div>
+
+            <input class="property-input"
+                   value="${title}"
+                   onchange="updateContainerTitle('${id}',this.value)">
+
+        </div>
+        `;
+}
+
+function updateContainerTitle(id,value){
+
+    document.getElementById(id + '_title')
+        .innerText = value;
+}
+
+/* 字段属性 */
+
+function renderFieldProperty(id){
+
+    const field =
+        document.getElementById(id);
+
+    const type =
+        field.dataset.type;
+
+    const config =
+        fieldConfigMap[id];
+
+    const options =
+        config.options || [];
+
+    document.getElementById('propertyPanel')
+        .innerHTML = `
+
+        <div class="property-group">
+
+            <div class="property-label">
+                字段名称
+            </div>
+
+            <input class="property-input"
+                   value="${config.label}"
+                   onchange="updateFieldLabel('${id}',this.value)">
+
+        </div>
+
+        <div class="property-group">
+
+            <div class="switch-row">
+
+                <div class="property-label">
+                    是否必填
+                </div>
+
+                <input type="checkbox"
+                       ${config.required ? 'checked' : ''}
+                       onchange="toggleRequired('${id}',this.checked)">
+
+            </div>
+
+        </div>
+
+        ${['radio','checkbox','select']
+            .includes(type)
+
+            ?
+
+            `
+            <div class="property-group">
+
+                <div class="property-label"
+                     style="margin-bottom:12px;">
+
+                    选项配置
+                </div>
+
+                <div id="${id}_options">
+
+                    ${options.map((item,index)=>`
+
+                        <div class="option-row">
+
+                            <input class="property-input"
+                                   style="flex:1;"
+                                   value="${item}"
+                                   onchange="updateOption(
+                                       '${id}',
+                                       ${index},
+                                       this.value
+                                   )">
+
+                            <button class="tool-btn"
+                                    onclick="removeOption(
+                                        '${id}',
+                                        ${index}
+                                    )">
+
+                                <i class="fa-solid fa-minus"></i>
+
+                            </button>
+
+                        </div>
+
+                    `).join('')}
+
+                </div>
+
+                <button class="tool-btn"
+                        style="
+                            width:100%;
+                            margin-top:10px;
+                            height:36px;
+                        "
+                        onclick="addOption('${id}')">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </button>
+
+            </div>
+            `
+
+            : ''
+
+        }
+
+        `;
+}
+
+/* 更新字段名称 */
+
+function updateFieldLabel(id,value){
+
+    fieldConfigMap[id].label = value;
+
+    document.querySelector(
+        `#${id} .label-text`
+    ).innerText = value;
+}
+
+/* 必填 */
+
+function toggleRequired(id,checked){
+
+    fieldConfigMap[id].required =
+        checked;
+
+    const label =
+        document.querySelector(
+            `#${id} .form-label`
+        );
+
+    label.querySelector('.required')
+    ?.remove();
+
+    if(checked){
+
+        label.insertAdjacentHTML(
+            'beforeend',
+            `<span class="required">*</span>`
+        );
+    }
+}
+
+/* 新增选项 */
+
+function addOption(id){
+
+    fieldConfigMap[id]
+        .options
+        .push('新选项');
+
+    rerenderField(id);
+}
+
+/* 删除选项 */
+
+function removeOption(id,index){
+
+    fieldConfigMap[id]
+        .options
+        .splice(index,1);
+
+    rerenderField(id);
+}
+
+/* 更新选项 */
+
+function updateOption(id,index,value){
+
+    fieldConfigMap[id]
+        .options[index] = value;
+
+    updateFieldPreview(id);
+}
+
+/* 重绘 */
+
+function rerenderField(id){
+
+    const field =
+        document.getElementById(id);
+
+    const type =
+        field.dataset.type;
+
+    document.getElementById(id + '_render')
+        .innerHTML = renderField(type,id);
+
+    renderFieldProperty(id);
+}
+
+/* 更新预览 */
+
+function updateFieldPreview(id){
+
+    const field =
+        document.getElementById(id);
+
+    const type =
+        field.dataset.type;
+
+    document.getElementById(id + '_render')
+        .innerHTML = renderField(type,id);
+}
+
+/* 页面拖拽 */
+
+function initRootDrag(){
+
+    const container =
+        document.getElementById('canvas');
+
+    const draggables =
+        document.querySelectorAll(
+            '.canvas-block'
+        );
+
+    draggables.forEach(item => {
+
+        item.addEventListener('dragstart',()=>{
+
+            item.classList.add('dragging');
+
+        });
+
+        item.addEventListener('dragend',()=>{
+
+            item.classList.remove('dragging');
+
+        });
+
+    });
+
+    container.addEventListener(
+        'dragover',
+        e => {
+
+            e.preventDefault();
+
+            const dragging =
+                document.querySelector('.dragging');
+
+            const afterElement =
+                getRootAfterElement(
+                    container,
+                    e.clientY
+                );
+
+            if(afterElement == null){
+
+                container.appendChild(dragging);
+
+            }else{
+
+                container.insertBefore(
+                    dragging,
+                    afterElement
+                );
+            }
+        }
+    );
+}
+
+/* 页面排序 */
+
+function getRootAfterElement(container,y){
+
+    const elements =
+        [...container.querySelectorAll(
+            '.canvas-block:not(.dragging)'
+        )];
+
+    return elements.reduce(
+        (closest,child)=>{
+
+        const box =
+            child.getBoundingClientRect();
+
+        const offset =
+            y - box.top - box.height / 2;
+
+        if(offset < 0 &&
+           offset > closest.offset){
+
+            return {
+                offset:offset,
+                element:child
+            };
+
+        }else{
+
+            return closest;
+        }
+
+    },{
+        offset:Number.NEGATIVE_INFINITY
+    }).element;
+}
+
+/* 表单拖拽 */
+
+function initFormDrag(){
+
+    initDragGroup(
+        '.sortable-form',
+        '.sub-field'
+    );
+}
+
+/* 通用拖拽 */
+
+function initDragGroup(containerSelector,itemSelector){
+
+    const draggables =
+        document.querySelectorAll(itemSelector);
+
+    draggables.forEach(item => {
+
+        item.addEventListener('dragstart',()=>{
+
+            item.classList.add('dragging');
+
+        });
+
+        item.addEventListener('dragend',()=>{
+
+            item.classList.remove('dragging');
+
+        });
+
+    });
+
+    document.querySelectorAll(containerSelector)
+        .forEach(container => {
+
+        container.addEventListener('dragover',e=>{
+
+            e.preventDefault();
+
+            const dragging =
+                document.querySelector('.dragging');
+
+            const afterElement =
+                getDragAfterElement(
+                    container,
+                    e.clientY,
+                    itemSelector
+                );
+
+            if(afterElement == null){
+
+                container.appendChild(dragging);
+
+            }else{
+
+                container.insertBefore(
+                    dragging,
+                    afterElement
+                );
+            }
+        });
+
+    });
+}
+
+function getDragAfterElement(container,y,selector){
+
+    const elements =
+        [...container.querySelectorAll(
+            `${selector}:not(.dragging)`
+        )];
+
+    return elements.reduce((closest,child)=>{
+
+        const box =
+            child.getBoundingClientRect();
+
+        const offset =
+            y - box.top - box.height / 2;
+
+        if(offset < 0 &&
+           offset > closest.offset){
+
+            return {
+                offset:offset,
+                element:child
+            };
+
+        }else{
+
+            return closest;
+        }
+
+    },{
+        offset:Number.NEGATIVE_INFINITY
+    }).element;
+}
+
+</script>
+
+</body>
+</html>
